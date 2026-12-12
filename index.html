@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangladesh Telecommunications Company Limited</title>
+  <style>
+    /* =========================================================
+       THEME COLORS & VARIABLES (Green & White Public Portal)
+       ========================================================= */
+    :root {
+      --green-darker: #003b2b;
+      --green-dark: #004d38;
+      --green-primary: #006a4e;     /* Official Portal Green */
+      --green-accent: #0b8761;
+      --green-mint: #a8efd1;
+      --green-light: #e8f4ef;
+      --green-border: #cde3d8;
+      --white: #ffffff;
+      --bg-page: #f4f7f5;
+      --text-main: #1b2a23;
+      --text-muted: #4f6359;
+      --shadow-sm: 0 2px 8px rgba(0, 77, 56, 0.08);
+      --shadow-md: 0 6px 18px rgba(0, 77, 56, 0.09);
+      --radius: 8px;
+    }
+
+    /* =========================================================
+       BASE & RESET
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--green-primary);
+      text-decoration: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible {
+      outline: 3px solid var(--green-accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* =========================================================
+       1. TOP HEADER & BANNER STRIP
+       ========================================================= */
+    .site-header {
+      background: linear-gradient(135deg, var(--green-primary) 0%, var(--green-dark) 100%);
+      color: var(--white);
+      border-bottom: 4px solid var(--green-accent);
+    }
+
+    .header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Logo Box on the Left */
+    .logo-box {
+      width: 68px;
+      height: 68px;
+      min-width: 68px;
+      background-color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      border: 2px solid var(--green-light);
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .logo-box a {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+
+    .logo-box img {
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+      border: 0;
+    }
+
+    .site-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      line-height: 1.25;
+      color: var(--white);
+    }
+
+    .site-subtitle {
+      font-size: 0.95rem;
+      color: #dff3ea;
+      margin-top: 4px;
+    }
+
+    .header-badge {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .header-badge strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    /* Clean Banner Strip Underneath Header */
+    .banner-strip {
+      background-color: var(--green-light);
+      border-bottom: 1px solid var(--green-border);
+      color: var(--green-dark);
+      font-size: 0.9rem;
+      padding: 9px 0;
+    }
+
+    .banner-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .banner-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      background-color: var(--green-accent);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* =========================================================
+       2. NAVIGATION MENU (Green Bar with White Text)
+       ========================================================= */
+    .main-nav {
+      background-color: var(--green-primary);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      border-bottom: 3px solid var(--green-darker);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 48px;
+    }
+
+    .nav-mobile-label {
+      display: none;
+      font-weight: 700;
+      color: var(--white);
+      font-size: 0.95rem;
+    }
+
+    .nav-toggle {
+      display: none;
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      flex-wrap: nowrap;
+    }
+
+    .nav-links li {
+      display: flex;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      padding: 13px 14px;
+      color: #edf8f3;
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      border-right: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 3px solid transparent;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links li:first-child a {
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* Non-active placeholder items */
+    .nav-links a.nav-inactive {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .nav-links a.nav-inactive:hover {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+    }
+
+    /* Active Tab ("Admit Card") */
+    .nav-links a.active {
+      background-color: var(--green-darker);
+      color: var(--white);
+      font-weight: 700;
+      border-bottom-color: var(--green-mint);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    .nav-links a:focus-visible {
+      outline-color: var(--white);
+      outline-offset: -3px;
+    }
+
+    /* =========================================================
+       MAIN CONTENT WRAPPER
+       ========================================================= */
+    main {
+      flex: 1;
+      padding: 28px 0 42px;
+    }
+
+    .section-block {
+      margin-bottom: 28px;
+      scroll-margin-top: 68px;
+    }
+
+    /* Main Card Styling */
+    .card {
+      background-color: var(--white);
+      border: 1px solid var(--green-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+
+    .card-header {
+      background-color: var(--green-light);
+      border-bottom: 1px solid var(--green-border);
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .card-header h2 {
+      font-size: 1.15rem;
+      color: var(--green-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-body {
+      padding: 24px 22px;
+    }
+
+    /* =========================================================
+       3. ADMIT CARD PDF VIEWER & DOWNLOAD SECTION
+       ========================================================= */
+    .pdf-viewer-wrapper {
+      background-color: #eef3f0;
+      border: 1px solid var(--green-border);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .pdf-iframe {
+      width: 100%;
+      height: 620px;
+      border: none;
+      display: block;
+      background-color: var(--white);
+    }
+
+    .pdf-action-bar {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--green-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .pdf-helper-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--green-primary);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 13px 26px;
+      border-radius: 6px;
+      border: 2px solid var(--green-primary);
+      box-shadow: 0 3px 10px rgba(0, 106, 78, 0.22);
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-download:hover {
+      background-color: var(--green-dark);
+      border-color: var(--green-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(0, 77, 56, 0.28);
+    }
+
+    .btn-download:active {
+      transform: translateY(0);
+    }
+
+    /* =========================================================
+       CONTACT / HELPDESK SECTION
+       ========================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .contact-box {
+      background-color: #f9fcfb;
+      border: 1px solid var(--green-border);
+      border-radius: 6px;
+      padding: 18px;
+    }
+
+    .contact-box h3 {
+      font-size: 1.02rem;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--green-border);
+      padding-bottom: 6px;
+    }
+
+    .contact-box p,
+    .contact-list li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .contact-box p + p {
+      margin-top: 6px;
+    }
+
+    .contact-box strong {
+      color: var(--text-main);
+    }
+
+    .contact-box a {
+      color: var(--green-primary);
+      font-weight: 600;
+    }
+
+    .contact-box a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-list {
+      list-style: disc;
+      padding-left: 18px;
+      margin-top: 4px;
+    }
+
+    .contact-list li + li {
+      margin-top: 6px;
+    }
+
+    /* =========================================================
+       4. FOOTER
+       ========================================================= */
+    .site-footer {
+      background-color: var(--green-dark);
+      color: #e4f2ec;
+      border-top: 4px solid var(--green-accent);
+      padding: 24px 0;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-note {
+      color: var(--white);
+      font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cce8dc;
+      font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--white);
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       MOBILE & TABLET RESPONSIVENESS
+       ========================================================= */
+    @media (max-width: 960px) {
+      .nav-wrapper {
+        flex-wrap: wrap;
+        padding: 8px 0;
+      }
+
+      .nav-mobile-label {
+        display: block;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 8px;
+        gap: 3px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links li {
+        display: block;
+      }
+
+      .nav-links a {
+        padding: 11px 14px;
+        border-left: 3px solid transparent;
+        border-right: none;
+        border-bottom: none;
+        border-radius: 4px;
+      }
+
+      .nav-links li:first-child a {
+        border-left: 3px solid transparent;
+      }
+
+      .nav-links a.active {
+        border-bottom: none;
+        border-left: 4px solid var(--green-mint);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-main {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 0;
+      }
+
+      .header-badge {
+        align-self: stretch;
+        text-align: left;
+      }
+
+      .site-title {
+        font-size: 1.25rem;
+      }
+
+      .logo-box {
+        width: 56px;
+        height: 56px;
+        min-width: 56px;
+        padding: 5px;
+      }
+
+      .card-body {
+        padding: 18px 16px;
+      }
+
+      .pdf-iframe {
+        height: 450px;
+      }
+
+      .pdf-action-bar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+      }
+
+      .btn-download {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. TOP HEADER & BANNER STRIP
+       ========================================================= -->
+  <header class="site-header" id="home">
+    <div class="container">
+      <div class="header-main">
+        <div class="brand-group">
+          <!-- Logo on the Left -->
+          <div class="logo-box" aria-label="Bangladesh Telecommunications Company Limited Logo">
+            <a href="https://ibb.co.com/XZG5WtwW" target="_blank" rel="noopener noreferrer">
+              <img
+                src="https://i.ibb.co.com/GvrMdRhd/Picsart-26-12-10-19-30-50-899.png"
+                alt="Picsart-26-12-10-19-30-50-899"
+                border="0"
+              />
+            </a>
+          </div>
+
+          <div>
+            <h1 class="site-title">Bangladesh Telecommunications Company Limited</h1>
+            <p class="site-subtitle">Public Telecommunications Circulars, Regulatory Notices &amp; Official Documents</p>
+          </div>
+        </div>
+
+        <div class="header-badge">
+          <strong>Public Information Desk</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean Banner Strip Underneath -->
+    <div class="banner-strip">
+      <div class="container banner-strip-inner">
+        <span class="banner-tag">
+          <span class="status-dot" aria-hidden="true"></span>
+          Public Telecom Notice &amp; Document Repository
+        </span>
+        <span>Official Document &amp; Admit Card Services</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. NAVIGATION MENU (Green Bar with White Text)
+       ========================================================= -->
+  <nav class="main-nav" aria-label="Main Navigation">
+    <div class="container nav-wrapper">
+      <span class="nav-mobile-label">Portal Menu &mdash; Admit Card</span>
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navLinks"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+        Menu
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="javascript:void(0)" class="nav-inactive" aria-disabled="true">Home</a></li>
+        <li><a href="javascript:void(0)" class="nav-inactive" aria-disabled="true">Dashboard</a></li>
+        <li><a href="javascript:void(0)" class="nav-inactive" aria-disabled="true">Download Applicant's Copy</a></li>
+        <li><a href="javascript:void(0)" class="nav-inactive" aria-disabled="true">Payment Status</a></li>
+        <li><a href="javascript:void(0)" class="nav-inactive" aria-disabled="true">Recover User ID</a></li>
+        <li><a href="javascript:void(0)" class="nav-inactive" aria-disabled="true">Recover Password</a></li>
+        <li><a href="#documents" class="active" aria-current="page">Admit Card</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       MAIN PORTAL AREA
+       ========================================================= -->
+  <main>
+    <div class="container">
+
+      <!-- 3. ADMIT CARD PDF VIEWER AND DOWNLOAD SECTION -->
+      <section class="section-block" id="documents" aria-labelledby="documentSectionTitle">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="documentSectionTitle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              </svg>
+              Admit Card Preview &amp; Download
+            </h2>
+            <span style="font-size: 0.86rem; color: var(--green-dark); font-weight: 600;">
+              Embedded PDF Document
+            </span>
+          </div>
+
+          <div class="card-body">
+            <div class="pdf-viewer-wrapper">
+              <iframe
+                id="pdfViewerFrame"
+                class="pdf-iframe"
+                title="Admit Card PDF Document Preview"
+                src="https://drive.google.com/file/d/1iwGLsUPxISp_NvIzKYnDZJ6bb084M098/preview"
+                allow="autoplay"
+              ></iframe>
+            </div>
+
+            <!-- Clear Download Button Right Below Viewer -->
+            <div class="pdf-action-bar">
+              <p class="pdf-helper-note">
+                If the preview does not load in your browser, click the button to open or download your Admit Card PDF directly.
+              </p>
+              <a
+                id="downloadPdfBtn"
+                class="btn-download"
+                href="https://drive.google.com/file/d/1iwGLsUPxISp_NvIzKYnDZJ6bb084M098/view?usp=drivesdk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Download Admit Card (PDF)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section class="section-block" id="contact" aria-labelledby="contactSectionTitle">
+        <div class="card">
+          <div class="card-header">
+            <h2 id="contactSectionTitle">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              Contact &amp; Information Desk
+            </h2>
+          </div>
+          <div class="card-body">
+            <div class="contact-grid">
+              <div class="contact-box">
+                <h3>Call Center</h3>
+                <p>
+                  For any general information or services, dial the
+                  <strong><a href="tel:16402">16402</a></strong> hotline number.
+                </p>
+              </div>
+
+              <div class="contact-box">
+                <h3>Head Office Address</h3>
+                <p>
+                  Telejogajog Bhaban, 37/E, Eskaton Garden, Dhaka-1000
+                </p>
+                <p>
+                  <strong>Telephone:</strong> <a href="tel:+880248311500">+880 2 48311500</a><br />
+                  <strong>Email:</strong> <a href="mailto:md@btcl.gov.bd">md@btcl.gov.bd</a>
+                </p>
+              </div>
+
+              <div class="contact-box">
+                <h3>Specialized Support</h3>
+                <ul class="contact-list">
+                  <li>
+                    <strong>NOC (Network Operations Center):</strong>
+                    <a href="tel:0258312345">02-58312345</a> /
+                    <a href="mailto:noc@btcl.gov.bd">noc@btcl.gov.bd</a>
+                  </li>
+                  <li>
+                    <strong>Domain Support (.bd / .বাংলা):</strong>
+                    <a href="mailto:domain@btcl.gov.bd">domain@btcl.gov.bd</a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="contact-box">
+                <h3>Regional Contact</h3>
+                <p>
+                  Customer care numbers and list of responsible officers for different regions or districts across the country (such as Chattogram, Dhaka, etc.).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- =========================================================
+       4. FOOTER
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-note">
+        Copyright &copy; 2026 Bangladesh Telecommunications Company Limited All Rights Reserved
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#documents">Documents</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT CONFIGURATION & INTERACTIVITY
+       ========================================================= -->
+  <script>
+    // =========================================================================
+    // EASY PDF LINK CONFIGURATION:
+    // Replace the URL below whenever you want to change the embedded & download PDF.
+    // =========================================================================
+    const PDF_DOCUMENT_LINK = "https://drive.google.com/file/d/1iwGLsUPxISp_NvIzKYnDZJ6bb084M098/view?usp=drivesdk";
+
+    // Automatically applies the PDF link above to both the viewer and download button.
+    // Converts Google Drive "/view" links to "/preview" for the iframe so embedding works cleanly.
+    (function setupPdfLinks() {
+      const iframe = document.getElementById("pdfViewerFrame");
+      const downloadBtn = document.getElementById("downloadPdfBtn");
+
+      if (!PDF_DOCUMENT_LINK) return;
+
+      // Set the Download button directly to the configured link
+      if (downloadBtn) {
+        downloadBtn.href = PDF_DOCUMENT_LINK;
+      }
+
+      // Convert Google Drive file link to embeddable /preview format if needed
+      if (iframe) {
+        const driveMatch = PDF_DOCUMENT_LINK.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+        if (driveMatch && driveMatch[1]) {
+          iframe.src = "https://drive.google.com/file/d/" + driveMatch[1] + "/preview";
+        } else {
+          iframe.src = PDF_DOCUMENT_LINK;
+        }
+      }
+    })();
+
+    // Mobile Navigation Toggle & Non-navigable Placeholder Protection
+    (function setupNavigation() {
+      const navToggle = document.getElementById("navToggle");
+      const navLinksContainer = document.getElementById("navLinks");
+      const navLinks = document.querySelectorAll("#navLinks a");
+
+      if (navToggle && navLinksContainer) {
+        navToggle.addEventListener("click", function () {
+          const isOpen = navLinksContainer.classList.toggle("open");
+          navToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      navLinks.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          // Prevent any navigation or active-state change on inactive items
+          if (this.classList.contains("nav-inactive")) {
+            event.preventDefault();
+            return;
+          }
+
+          // Close mobile menu after clicking the active Admit Card link
+          if (navLinksContainer && navLinksContainer.classList.contains("open")) {
+            navLinksContainer.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
